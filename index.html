@@ -103,6 +103,8 @@
     color: var(--ink);
   }
   .wordmark .dot { color: var(--accent); }
+  /* the keyword is muted, like the signature line in the hero */
+  .wordmark .kw { color: var(--ink-soft); }
 
   .nav-links { display: flex; gap: var(--u2); }
   .nav-links a {
@@ -207,7 +209,8 @@
   section { padding: var(--u8) 0 0; }
   section + .rule { margin-top: var(--u8); }
   /* section labels are rows of a memory map: offset, then name.
-     offsets advance by 8 bytes per entry, so they are derived, not decorative. */
+     offsets advance by 8 bytes per entry, so they are derived, not decorative:
+     experience has 5 entries at 0x0000, so projects starts at 5 * 8 = 0x0028. */
   .mapref {
     font-family: var(--mono);
     font-size: 11px;
@@ -336,7 +339,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="wordmark" href="#top">karl<span class="dot">.</span>keshavarzi</a>
+    <a class="wordmark" href="#top"><span class="kw">class</span> karl<span class="dot">_</span>keshavarzi<span class="kw">;</span></a>
     <div class="nav-links">
       <a href="#about"><span class="amp">&amp;</span>about</a>
       <a href="#experience"><span class="amp">&amp;</span>experience</a>
@@ -433,7 +436,7 @@
   <div class="rule"></div>
 
   <section id="projects">
-    <p class="eyebrow mapref"><span class="addr">0x0020</span> Projects</p>
+    <p class="eyebrow mapref"><span class="addr">0x0028</span> Projects</p>
 
     <div class="list">
       <article class="entry">
