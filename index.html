@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Karl Keshavarzi</title>
-<meta name="description" content="Computer Engineering at the University of Waterloo. Low-level systems and HPC software: CUDA kernels, parallel solvers, ML compilers.">
+<meta name="description" content="Computer Engineering at the University of Waterloo. I specialize in low-level systems and HPC software.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Karl Keshavarzi">
-<meta property="og:description" content="Computer Engineering at the University of Waterloo. Low-level systems and HPC software.">
+<meta property="og:description" content="Computer Engineering at the University of Waterloo. I specialize in low-level systems and HPC software.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karlkes.uwce.ca/">
 <style>
@@ -19,7 +19,8 @@
     --ink:      #1a1813;
     --ink-soft: #6b6252;
     --accent:   #23407a;
-    --dither:   rgba(26, 24, 19, .07);
+    /* header and content column share one solid paper background */
+    --veil:     var(--paper);
 
     /* serif carries what a person wrote; mono carries what the machine reports */
     --serif: Georgia, "Times New Roman", Times, serif;
@@ -36,6 +37,21 @@
   }
 
   * { box-sizing: border-box; }
+
+  /* ASCII background with lilies in the margins, drawn live behind the page */
+  #flora {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  html, body {
+    /* no rubber-band pull past the top or bottom of the page */
+    overscroll-behavior-y: none;
+  }
 
   html {
     scroll-behavior: smooth;
@@ -67,8 +83,7 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: color-mix(in srgb, var(--paper) 90%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--veil);
   }
   .nav-inner {
     max-width: 620px;
@@ -120,32 +135,17 @@
     max-width: 620px;
     margin: 0 auto;
     padding: 0 var(--u3) var(--u10);
+    background: var(--veil);
   }
 
   /* ---- hero ---- */
   .hero {
-    position: relative;
     padding: var(--u10) 0 var(--u8);
     display: flex;
     flex-direction: column;
     gap: var(--u3);
   }
-  /* 4px checkerboard dither, faded out downward */
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: -24px -40px auto -40px;
-    height: 300px;
-    background-image:
-      linear-gradient(45deg, var(--dither) 25%, transparent 25%, transparent 75%, var(--dither) 75%),
-      linear-gradient(45deg, var(--dither) 25%, transparent 25%, transparent 75%, var(--dither) 75%);
-    background-size: 4px 4px;
-    background-position: 0 0, 2px 2px;
-    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
-    mask-image: linear-gradient(180deg, #000, transparent);
-    pointer-events: none;
-  }
-  .hero > * { position: relative; margin: 0; }
+  .hero > * { margin: 0; }
 
   .sig {
     font-family: var(--mono);
@@ -198,14 +198,6 @@
     font-family: var(--mono);
     font-size: 13px;
   }
-  /* the address itself, not a button that hides it */
-  .email {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-  .email a { text-decoration: none; }
 
   /* ---- section scaffolding ---- */
   .rule {
@@ -213,6 +205,7 @@
     background-image: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 6px);
   }
   section { padding: var(--u8) 0 0; }
+  section + .rule { margin-top: var(--u8); }
   /* section labels are rows of a memory map: offset, then name.
      offsets advance by 8 bytes per entry, so they are derived, not decorative. */
   .mapref {
@@ -277,28 +270,23 @@
     max-width: 60ch;
   }
 
-  .entry-foot {
+  /* description left, link right, on one baseline */
+  .entry-body {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--u) var(--u2);
+    gap: var(--u2);
+  }
+  .entry-links {
+    display: flex;
+    gap: var(--u2);
+    flex: none;
     font-family: var(--mono);
     font-size: 12px;
     color: var(--ink-soft);
   }
-  /* hairline delimiters, like columns in a listing */
-  .tech span + span::before {
-    content: "";
-    display: inline-block;
-    width: 1px;
-    height: 10px;
-    background: var(--rule);
-    margin: 0 9px -1px 5px;
-  }
-  .entry-links { display: flex; gap: var(--u2); flex: none; }
 
-  /* ---- writing ---- */
+  /* ---- dates ---- */
   .date {
     font-family: var(--mono);
     font-size: 13px;
@@ -306,31 +294,21 @@
     font-variant-numeric: tabular-nums;
     flex: none;
   }
-  a.entry { text-decoration: none; }
-  a.entry h3 { font-weight: 500; }
 
   /* ---- footer ---- */
-  /* copyright left, quote right, both on one baseline. wraps to two rows
-     when the line gets too tight rather than overlapping. */
   footer {
     margin-top: var(--u8);
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--u) var(--u3);
+    text-align: center;
     font-family: var(--mono);
     font-size: 11px;
     color: var(--ink-soft);
   }
-  /* 13px serif optically matches 11px mono on the same baseline */
   .quote {
     font-family: var(--serif);
     font-style: italic;
     font-size: 13px;
     color: var(--ink-soft);
     margin: 0;
-    text-align: right;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -350,12 +328,11 @@
     .cursor { height: 23px; width: 11px; vertical-align: -3px; }
     .hero { padding-top: var(--u6); }
     .entry-head { flex-direction: column; align-items: flex-start; gap: 4px; }
-    /* stacked in the footer, a right rag reads worse than a left one */
-    .quote { text-align: left; }
   }
 </style>
 </head>
 <body>
+<canvas id="flora" aria-hidden="true"></canvas>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -364,7 +341,6 @@
       <a href="#about"><span class="amp">&amp;</span>about</a>
       <a href="#experience"><span class="amp">&amp;</span>experience</a>
       <a href="#projects"><span class="amp">&amp;</span>projects</a>
-      <a href="#writing"><span class="amp">&amp;</span>writing</a>
     </div>
   </div>
 </nav>
@@ -372,7 +348,7 @@
 <main id="top">
 
   <header class="hero" id="about">
-    <div class="sig"><span>consteval auto</span> <span class="fn">greet</span>() <span>const noexcept</span> -&gt; <span>void</span> {</div>
+    <div class="sig"><span>constexpr auto</span> <span class="fn">greet</span>() <span>const noexcept</span> {</div>
 
     <div>
       <h1 class="name">Karl Keshavarzi<span class="cursor"></span></h1>
@@ -380,12 +356,21 @@
     </div>
 
     <p class="bio">
-      I enjoy writing low-level systems and software, especially with C++. 
-      To foster a community that surrounds my passion, I founded the
-      <a href="https://www.uwhpc.com/">UWHPC</a> design team. 
-      My research experience focuses on distributed GPU algorithms for maximal independent sets. 
-      I'm particularly interested in HFT, GPU programming, and ML infrastructure. 
-      Open to discussing new opportunities and collaborations. Feel free to reach out.
+      I love designing low-level software that maximally utilizes its hardware.
+      Measuring a bottleneck, developing a hypothesis, and iterating through
+      optimizations is what keeps me going after countless hours of headache.
+      Alongside my engineering education, I greatly enjoy theoretical mathematics and physics.
+    </p>
+
+    <p class="bio">
+      My research focuses on distributed GPU algorithms for maximal independent sets. 
+      I'm particularly interested in problems that involve scaling and massive parallelism.
+    </p>
+
+    <p class="bio">
+      I realized, late in my first year, that I enjoyed this work; I founded the
+      <a href="https://www.uwhpc.com/">UWHPC</a> design team to foster the community I wish
+      I'd had. If you're interested in chatting, please, feel free to reach out.
     </p>
 
     <div class="links">
@@ -406,9 +391,17 @@
       <article class="entry plain">
         <div class="entry-head">
           <h3>Software Engineering Intern</h3>
+          <span class="date"> Incoming Winter 2027</span>
+        </div>
+        <p class="org">N1, Null Studios</p>
+      </article>
+
+      <article class="entry plain">
+        <div class="entry-head">
+          <h3>Software Engineering Intern</h3>
           <span class="date">May 2026 &#8212; Aug 2026</span>
         </div>
-        <p class="org">Shopify</p>
+        <p class="org">Shopify, New Markets, Growth</p>
       </article>
 
       <article class="entry plain">
@@ -421,23 +414,23 @@
 
       <article class="entry plain">
         <div class="entry-head">
-          <h3>Undergraduate Research Assistant</h3>
-          <span class="date">Sep 2026 &#8212; Present</span>
+          <h3>Research Assistant, HPC</h3>
+          <span class="date">Sep 2026 &#8212; Dec 2026</span>
         </div>
         <p class="org">University of Waterloo, ECE</p>
       </article>
 
       <article class="entry plain">
         <div class="entry-head">
-          <h3>Undergraduate Research Assistant</h3>
-          <span class="date">Sep 2026 &#8212; Present</span>
+            <h3>Research Assistant, Physics</h3>
+          <span class="date">Sep 2026 &#8212; Dec 2026</span>
         </div>
         <p class="org">University of Waterloo, IQOL</p>
       </article>
     </div>
   </section>
 
-  <div class="rule" style="margin-top:64px"></div>
+  <div class="rule"></div>
 
   <section id="projects">
     <p class="eyebrow mapref"><span class="addr">0x0020</span> Projects</p>
@@ -445,113 +438,76 @@
     <div class="list">
       <article class="entry">
         <div class="entry-head">
+          <h3>bats</h3>
+          <span class="eq">Y = W&#7476;X</span>
+        </div>
+        <div class="entry-body">
+          <p>Distributed tensor-core beamforming.</p>
+          <div class="entry-links"><span>Private</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>maverick</h3>
+          <span class="eq">H&#8242; = &#963;(&#194;HW)</span>
+        </div>
+        <div class="entry-body">
+          <p>Topology-aware GNN inference.</p>
+          <div class="entry-links"><span>Private</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
           <h3>xpu</h3>
           <span class="eq">host &#8801; device</span>
         </div>
-        <p>
-          A header-only C++23 library that lets the same allocation, layout,
-          and math code compile for either CPU or CUDA. Forget about #ifdef wrapping.
-        </p>
-        <div class="entry-foot">
-          <div class="tech"><span>C++23</span><span>CUDA</span><span>UWHPC</span></div>
-          <div class="entry-links">
-            <a class="inv" href="https://github.com/UWHPC/xpu" target="_blank" rel="noopener">Source</a>
-          </div>
+        <div class="entry-body">
+          <p>Portable HPC execution policies.</p>
+          <div class="entry-links"><a class="inv" href="https://github.com/UWHPC/xpu" target="_blank" rel="noopener">Source</a></div>
         </div>
       </article>
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Variational Monte Carlo</h3>
+          <h3>kestrel</h3>
+          <span class="eq">&#8706;u/&#8706;t = &#8466;u</span>
+        </div>
+        <div class="entry-body">
+          <p>Finite-difference PDE framework.</p>
+          <div class="entry-links"><a class="inv" href="https://github.com/karl-kes/kestrel" target="_blank" rel="noopener">Source</a></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>archer</h3>
+          <span class="eq">m r&#776; = &#8722;&#8711;U</span>
+        </div>
+        <div class="entry-body">
+          <p>Particle dynamics framework.</p>
+          <div class="entry-links"><a class="inv" href="https://github.com/karl-kes/archer" target="_blank" rel="noopener">Source</a></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>vmc</h3>
           <span class="eq">E[&#936;] = &#10216;&#936;|H|&#936;&#10217;</span>
         </div>
-        <p>
-          Stochastically computes ground-state energies no analytic solution can reach.
-          Halving the error costs four times the samples, so accuracy is a compute budget.
-        </p>
-        <div class="entry-foot">
-          <div class="tech"><span>C++23</span><span>CUDA</span><span>Python</span><span>UWHPC</span></div>
-          <div class="entry-links">
-            <a class="inv" href="https://github.com/UWHPC/Variational-Monte-Carlo" target="_blank" rel="noopener">Source</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Heat Solver</h3>
-          <span class="eq">&#8706;T/&#8706;t = &#945;&#8711;&#178;T</span>
-        </div>
-        <p>
-           Hits 91% of theoretical memory bandwidth on GPU, 68× faster than the multithreaded,
-           vectorized CPU at 134M cells. Validated with analytical solutions.
-        </p>
-        <div class="entry-foot">
-          <div class="tech"><span>C++20</span><span>CUDA</span></div>
-          <div class="entry-links">
-            <a class="inv" href="https://raw.githubusercontent.com/karl-kes/3d-heat-solver/main/docs/paper.pdf" target="_blank" rel="noopener">Paper</a>
-            <a class="inv" href="https://github.com/karl-kes/3d-heat-solver" target="_blank" rel="noopener">Source</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Maxwell Solver</h3>
-          <span class="eq">&#8711;&#215;E = &#8722;&#8706;B/&#8706;t</span>
-        </div>
-        <p>
-          11× faster with CUDA than the OpenMP path on 28M-cell grids. Cache-aligned SoA
-          and SIMD cut CPU kernel time 44% over the AoS baseline.
-        </p>
-        <div class="entry-foot">
-          <div class="tech"><span>C++17</span><span>CUDA</span><span>Python</span></div>
-          <div class="entry-links">
-            <a class="inv" href="https://github.com/karl-kes/Finite-Difference-Maxwell-Solver" target="_blank" rel="noopener">Source</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>N-Body Gravity Engine</h3>
-          <span class="eq">F = Gm&#8321;m&#8322;/r&#178;</span>
-        </div>
-        <p>
-          Barnes-Hut gives 53× over a direct OpenMP kernel at 131K bodies. A 4th-order
-          Yoshida integrator holds energy error to 2e-12 across 249 simulated years.
-        </p>
-        <div class="entry-foot">
-          <div class="tech"><span>C++17</span><span>OpenMP</span><span>Python</span><span>Matplotlib</span></div>
-          <div class="entry-links">
-            <a class="inv" href="https://raw.githubusercontent.com/karl-kes/N-Body-Physics-Engine/main/docs/N_Body_Technical_Paper.pdf" target="_blank" rel="noopener">Paper</a>
-            <a class="inv" href="https://github.com/karl-kes/N-Body-Physics-Engine" target="_blank" rel="noopener">Source</a>
-          </div>
+        <div class="entry-body">
+          <p>Monte Carlo sampling for ground-state energies.</p>
+          <div class="entry-links"><a class="inv" href="https://github.com/UWHPC/Variational-Monte-Carlo" target="_blank" rel="noopener">Source</a></div>
         </div>
       </article>
     </div>
   </section>
 
-  <div class="rule" style="margin-top:64px"></div>
-
-  <section id="writing">
-    <p class="eyebrow mapref"><span class="addr">0x0048</span> Writing</p>
-    <div class="list">
-      <a class="entry" href="/blog/pre-waterloo-thoughts/">
-        <div class="entry-head">
-          <h3>Before My First Term &#8212; Thoughts and Advice</h3>
-          <span class="date">2025.08.31</span>
-        </div>
-        <p>Reflections on the admission process, senior year, and looking forward to starting at Waterloo.</p>
-      </a>
-    </div>
-  </section>
-
-  <div class="rule" style="margin-top:64px"></div>
+  <div class="rule"></div>
 
   <footer>
-    <span>&#169; 2026 Karl Keshavarzi</span>
-    <span class="quote">"What I cannot create, I do not understand." &#8212; Richard Feynman</span>
+    <span class="quote">"Thought is only a flash between two long nights, but this flash is everything." &#8212; Henri Poincaré</span>
   </footer>
 
 </main>
@@ -570,6 +526,274 @@
       });
     }, { rootMargin: '-48px 0px -70% 0px' });
     document.querySelectorAll('section, .hero').forEach(function (s) { spy.observe(s); });
+  })();
+
+  // The whole background is one grid of ASCII glyphs. Most cells carry a
+  // faint tan texture; lilies in the side margins use the same grid in
+  // stronger colours, so they stand out. The stems, leaves and closed buds
+  // are in place from the start; the animation is the blooming. The lilies
+  // are drawn small on a hidden canvas, one pixel per character cell, and
+  // each cell becomes a glyph: darker cells get heavier glyphs, and every
+  // glyph keeps the colour of its cell.
+  (function () {
+    var c = document.getElementById('flora'), v = c.getContext('2d');
+    var o = document.createElement('canvas'), g = o.getContext('2d', { willReadFrequently: true });
+    var bg = document.createElement('canvas'), b = bg.getContext('2d');
+    if (!v || !g || !b) return;
+    var RAMP = '.:-=+*#%@', GRAIN = ' .,:;-', FONT;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var panels = [], t0 = 0, queued = false, cw = 6, CH = 10, cols, rows, w, h, r;
+    // a new garden on every visit; kept for the visit, so a resize does not reshuffle it
+    var SEED = Math.random() * 4294967296 >>> 0;
+    var UP = -Math.PI / 2;
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+    var INK = '#5a5242', BLUE = '#23407a', FILL = '#4f74c8', PINK = '#c0557a';
+    // every flower glyph snaps to the nearest of these: the four colours and
+    // the even mixes that appear where parts overlap. a row then needs one
+    // fillText call per colour instead of one per cell.
+    var RGB = [[90, 82, 66], [35, 64, 122], [79, 116, 200], [192, 85, 122]];
+    [[3, 2], [1, 2], [0, 2], [3, 1]].forEach(function (m) {
+      RGB.push(RGB[m[0]].map(function (x, i) { return x + RGB[m[1]][i] >> 1; }));
+    });
+    var PAL = RGB.map(function (c) { return 'rgb(' + c + ')'; }), NP = RGB.length;
+    function rng(a) {
+      return function () {
+        a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    // a pointed, lance-shaped outline from (x, y) along angle a.
+    // bend pushes the tip sideways, so petals and leaves curl.
+    function blade(x, y, a, L, W, bend) {
+      var ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+      function P(t, s) { return [x + ux * t * L + nx * s, y + uy * t * L + ny * s]; }
+      var a1 = P(.25, W), a2 = P(.7, W * .7 + bend), tip = P(1, bend * 1.3);
+      var b2 = P(.7, -W * .7 + bend), b1 = P(.25, -W);
+      g.beginPath();
+      g.moveTo(x, y);
+      g.bezierCurveTo(a1[0], a1[1], a2[0], a2[1], tip[0], tip[1]);
+      g.bezierCurveTo(b2[0], b2[1], b1[0], b1[1], x, y);
+    }
+    // six petals bundled upward as a bud at k = 0, a full star at k = 1
+    function lily(f, k) {
+      // an open flower turned away from the viewer is seen as an oval
+      var sq = 1 - (1 - f.sq) * k, tl = f.tilt;
+      g.save();
+      g.translate(f.x, f.y);
+      g.rotate(tl);
+      g.scale(1, sq);
+      g.rotate(-tl);
+      var L = f.size * (.5 + .5 * k), W = f.size * (.15 + .07 * k);
+      for (var i = 0; i < 6; i++) {
+        var d = f.rot + i * Math.PI / 3 - UP;
+        d = Math.atan2(Math.sin(d), Math.cos(d));
+        var a = UP + d * ease(k * 1.1) + (1 - k) * (i - 2.5) * .06;
+        var bend = L * .1 * k * (i % 2 ? 1 : -1);
+        blade(0, 0, a, L, W, bend);
+        g.globalAlpha = .45;
+        g.fillStyle = FILL;
+        g.fill();
+        g.globalAlpha = 1;
+        g.strokeStyle = BLUE;
+        g.stroke();
+        if (k > .25) {
+          g.globalAlpha = .75 * clamp((k - .25) / .4);
+          blade(0, 0, a, L * .5, W * .5, bend * .4);
+          g.fillStyle = PINK;
+          g.fill();
+          g.globalAlpha = 1;
+        }
+      }
+      // stamens between the petals, tipped with pink anthers
+      var st = ease((k - .55) / .45);
+      for (i = 0; st > 0 && i < 6; i++) {
+        var sa = f.rot + (i + .5) * Math.PI / 3, sl = f.size * .6 * st;
+        var ex = Math.cos(sa) * sl, ey = Math.sin(sa) * sl;
+        g.strokeStyle = INK;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(ex, ey);
+        g.stroke();
+        g.fillStyle = PINK;
+        g.beginPath();
+        g.arc(ex, ey, f.size * .06, 0, 6.283);
+        g.fill();
+      }
+      g.restore();
+    }
+    function stemAt(f, u) {
+      var q = 1 - u, A = f.s;
+      return [q * q * q * A[0] + 3 * q * q * u * A[2] + 3 * q * u * u * A[4] + u * u * u * f.x,
+              q * q * q * A[1] + 3 * q * q * u * A[3] + 3 * q * u * u * A[5] + u * u * u * f.y];
+    }
+    function heading(f, u) {
+      var b = stemAt(f, u), b2 = stemAt(f, u + .02);
+      return [b[0], b[1], Math.atan2(b2[1] - b[1], b2[0] - b[0])];
+    }
+    function plant(f, k) {
+      g.strokeStyle = INK;
+      g.beginPath();
+      for (var u = 0; u <= 1.001; u += .02) { var q = stemAt(f, u); g[u ? 'lineTo' : 'moveTo'](q[0], q[1]); }
+      g.stroke();
+      f.leaves.forEach(function (Lf) {
+        var b = heading(f, Lf.u);
+        blade(b[0], b[1], b[2] + Lf.side * .55, Lf.len, Lf.len * .1, Lf.len * .12 * Lf.side);
+        g.globalAlpha = .12;
+        g.fillStyle = INK;
+        g.fill();
+        g.globalAlpha = 1;
+        g.stroke();
+      });
+      f.buds.forEach(function (B) {
+        var b = heading(f, B.u), a = b[2] + B.side * .7;
+        var ex = b[0] + Math.cos(a) * B.len, ey = b[1] + Math.sin(a) * B.len;
+        g.strokeStyle = INK;
+        g.beginPath();
+        g.moveTo(b[0], b[1]);
+        g.lineTo(ex, ey);
+        g.stroke();
+        lily({ x: ex, y: ey, size: B.size, rot: 0, sq: 1, tilt: 0 }, 0);
+      });
+      lily(f, k);
+    }
+
+    // lay out one margin: a moderate number of lilies of mixed sizes, kept
+    // apart, each on a curved stem that comes in from a near edge
+    function layout(R, PW, PH) {
+      var list = [], base = Math.min(PW * .42, PH * .17);
+      for (var tries = 0; tries < 500 && list.length < 12; tries++) {
+        var size = base * (.6 + R() * .5);
+        var fx = size + R() * (PW - size * 2), fy = size + R() * (PH - size * 2);
+        var ok = list.every(function (f) { return Math.hypot(f.x - fx, f.y - fy) > (f.size + size) * .95; });
+        if (!ok) continue;
+        var near = [PH - fy, fy, fx, PW - fx], e = 0, best = 1e9;
+        for (var q = 0; q < 4; q++) {
+          var score = near[q] * (.8 + R() * .5);
+          if (score < best) { best = score; e = q; }
+        }
+        var along = (R() - .5) * size * 2, ox, oy, ix, iy;
+        if (e === 0) { ox = fx + along; oy = PH + 4; ix = 0; iy = -1; }
+        else if (e === 1) { ox = fx + along; oy = -4; ix = 0; iy = 1; }
+        else if (e === 2) { ox = -4; oy = fy + along; ix = 1; iy = 0; }
+        else { ox = PW + 4; oy = fy + along; ix = -1; iy = 0; }
+        // every stem bends, by a random amount to a random side
+        var dist = Math.hypot(fx - ox, fy - oy), sway = (R() < .5 ? -1 : 1) * (.4 + R() * .7) * size;
+        var leaves = [], buds = [];
+        for (var k = 0, nl = 1 + (R() * 2 | 0); k < nl; k++) {
+          leaves.push({ u: .2 + k * .45 / nl + R() * .1, side: k % 2 ? 1 : -1, len: size * (.6 + R() * .4) });
+        }
+        if (R() < .3) buds.push({ u: .6 + R() * .2, side: R() < .5 ? 1 : -1, len: size * (.35 + R() * .25), size: size * .4 });
+        list.push({
+          x: fx, y: fy, size: size, rot: R() * 1.05, leaves: leaves, buds: buds,
+          tilt: R() * Math.PI, sq: .65 + R() * .35,
+          s: [ox, oy,
+              ox + ix * dist * .4 - iy * sway, oy + iy * dist * .4 + ix * sway,
+              fx + (ox - fx) * .3 + sway * .5, fy + (oy - fy) * .3 - sway * .5],
+          delay: R() * 1.2
+        });
+      }
+      return list;
+    }
+    // the faint texture: soft waves of light glyphs with a little noise,
+    // drawn once per window size and reused every frame
+    function grain() {
+      bg.width = c.width; bg.height = c.height;
+      b.setTransform(r, 0, 0, r, 0, 0);
+      b.font = FONT;
+      b.textBaseline = 'top';
+      b.fillStyle = 'rgba(150, 138, 110, .38)';
+      var R = rng(3);
+      for (var y = 0; y < rows; y++) {
+        var line = '';
+        for (var x = 0; x < cols; x++) {
+          var n = .45 + .2 * Math.sin(x * .19 + 2 * Math.sin(y * .09))
+                      + .2 * Math.sin(y * .23 + 3 * Math.sin(x * .05)) + (R() - .5) * .35;
+          line += GRAIN[Math.max(0, Math.min(5, n * 6 | 0))];
+        }
+        b.fillText(line, 0, y * CH);
+      }
+    }
+    function frame(now) {
+      queued = false;
+      if (!t0) t0 = now;
+      var t = still ? 99 : (now - t0) / 1000, busy = false;
+      v.setTransform(1, 0, 0, 1, 0, 0);
+      v.clearRect(0, 0, c.width, c.height);
+      v.drawImage(bg, 0, 0);
+      if (!panels.length) return;
+      // draw both margins' lilies into the hidden grid-sized canvas
+      o.width = cols; o.height = rows;
+      g.lineCap = g.lineJoin = 'round';
+      panels.forEach(function (p) {
+        g.setTransform(1 / cw, 0, 0, 1 / CH, p.c0, 0);
+        g.lineWidth = cw * 1.1;
+        p.flowers.forEach(function (f) {
+          // blooms start at once, each over 1.8 s, all done within about 3 s
+          var k = ease((t - f.delay) / 1.8);
+          if (k < 1) busy = true;
+          plant(f, k);
+        });
+      });
+      var px = g.getImageData(0, 0, cols, rows).data;
+      v.setTransform(r, 0, 0, r, 0, 0);
+      v.font = FONT;
+      v.textBaseline = 'top';
+      // a flower cell replaces the texture glyph under it. each row is
+      // cleared in runs and drawn as one string per palette colour.
+      panels.forEach(function (p) {
+        var n = p.c1 - p.c0, lines = PAL.map(function () { return new Array(n); });
+        for (var y = 0; y < rows; y++) {
+          var used = 0, run = -1, i;
+          for (i = 0; i < NP; i++) lines[i].fill(' ');
+          for (var x = 0; x <= n; x++) {
+            var q = (y * cols + p.c0 + x) * 4, a = x < n ? px[q + 3] : 0;
+            if (a < 21) {
+              if (run >= 0) { v.clearRect((p.c0 + run) * cw, y * CH, (x - run) * cw, CH); run = -1; }
+              continue;
+            }
+            if (run < 0) run = x;
+            var best = 0, bd = 1e9;
+            for (i = 0; i < NP; i++) {
+              var C = RGB[i], dr = px[q] - C[0], dg = px[q + 1] - C[1], db = px[q + 2] - C[2];
+              var dd = dr * dr + dg * dg + db * db;
+              if (dd < bd) { bd = dd; best = i; }
+            }
+            lines[best][x] = RAMP[a * 8 / 255 | 0];
+            used |= 1 << best;
+          }
+          for (i = 0; i < NP; i++) {
+            if (used >> i & 1) { v.fillStyle = PAL[i]; v.fillText(lines[i].join(''), p.c0 * cw, y * CH); }
+          }
+        }
+      });
+      if (busy) queue();
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+    function size() {
+      if (w === innerWidth && h === innerHeight && r === (devicePixelRatio || 1)) return;
+      w = innerWidth; h = innerHeight; r = devicePixelRatio || 1;
+      FONT = FONT || '10px ' + getComputedStyle(document.body).getPropertyValue('--mono');
+      c.width = w * r; c.height = h * r;
+      v.font = FONT;
+      cw = v.measureText('M').width || 6;
+      cols = Math.ceil(w / cw); rows = Math.ceil(h / CH);
+      grain();
+      // the content column is 620px wide; margins wider than 160px get lilies
+      var m = (w - 620) / 2, mc = Math.floor((m - 16) / cw);
+      panels = [];
+      if (m >= 160) {
+        panels.push({ c0: 0, c1: mc, flowers: layout(rng(SEED), mc * cw, h) });
+        panels.push({ c0: cols - mc, c1: cols, flowers: layout(rng(SEED + 1), mc * cw, h) });
+      }
+      queue();
+    }
+    // start after the text has painted, so the art never delays the content
+    requestAnimationFrame(function () { setTimeout(size); });
+    var wait;
+    addEventListener('resize', function () { clearTimeout(wait); wait = setTimeout(size, 150); });
   })();
 </script>
 </body>
